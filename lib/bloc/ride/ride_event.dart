@@ -27,12 +27,10 @@ class RideBookRequested extends RideEvent {
   const RideBookRequested();
 }
 
-/// Internal: fired by the fake "search for driver" timer.
 class RideDriverAssigned extends RideEvent {
   const RideDriverAssigned();
 }
 
-/// Internal: fired every timer tick while the car animates along a path.
 class RidePositionTicked extends RideEvent {
   final LatLng position;
   final double rotation;

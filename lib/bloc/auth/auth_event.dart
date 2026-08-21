@@ -6,7 +6,6 @@ sealed class AuthEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Fired once at app start to check Firebase's current session.
 class AuthCheckRequested extends AuthEvent {
   const AuthCheckRequested();
 }

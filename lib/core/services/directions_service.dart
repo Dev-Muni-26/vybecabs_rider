@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:vybecabs_rider/core/utils/map_route_utils.dart';
 
-/// Road-snapped driving route (Google Directions, OSRM fallback).
 class DirectionsService {
   DirectionsService._();
 

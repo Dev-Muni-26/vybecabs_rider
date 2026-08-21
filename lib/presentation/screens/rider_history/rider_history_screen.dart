@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:vybecabs_rider/main.dart';
 
-
 class RideHistoryScreen extends StatelessWidget {
   const RideHistoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final rides =
-        HardcodedData.rideHistory.map(RideHistoryItem.fromMap).toList();
+    final rides = HardcodedData.rideHistory
+        .map(RideHistoryItem.fromMap)
+        .toList();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Ride History')),
@@ -43,17 +43,25 @@ class _RideTile extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(date,
-                  style: const TextStyle(
-                      color: Colors.black54, fontSize: 13)),
-              Text('\u20B9${ride.fare.toStringAsFixed(0)}',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 16)),
+              Text(
+                date,
+                style: const TextStyle(color: Colors.black54, fontSize: 13),
+              ),
+              Text(
+                '\u20B9${ride.fare.toStringAsFixed(0)}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
           _RouteRow(
-              icon: Icons.trip_origin, label: ride.pickup, color: Colors.blue),
+            icon: Icons.trip_origin,
+            label: ride.pickup,
+            color: Colors.blue,
+          ),
           const Padding(
             padding: EdgeInsets.only(left: 5),
             child: SizedBox(
@@ -62,7 +70,10 @@ class _RideTile extends StatelessWidget {
             ),
           ),
           _RouteRow(
-              icon: Icons.place_rounded, label: ride.drop, color: Colors.red),
+            icon: Icons.place_rounded,
+            label: ride.drop,
+            color: Colors.red,
+          ),
         ],
       ),
     );
@@ -73,8 +84,11 @@ class _RouteRow extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color color;
-  const _RouteRow(
-      {required this.icon, required this.label, required this.color});
+  const _RouteRow({
+    required this.icon,
+    required this.label,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -83,8 +97,10 @@ class _RouteRow extends StatelessWidget {
         Icon(icon, size: 14, color: color),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(label,
-              style: const TextStyle(fontWeight: FontWeight.w500)),
+          child: Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.w500),
+          ),
         ),
       ],
     );

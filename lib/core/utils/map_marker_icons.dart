@@ -24,7 +24,6 @@ class MapMarkerIcons {
     const bodyW = size * 0.42;
     const bodyH = size * 0.78;
 
-    // Soft shadow so the car reads on the black route.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(center: const Offset(0, 3), width: bodyW, height: bodyH),
@@ -33,7 +32,6 @@ class MapMarkerIcons {
       Paint()..color = Colors.black.withValues(alpha: 0.22),
     );
 
-    // Wheels
     final wheelPaint = Paint()..color = const Color(0xFF1A1A1A);
     const wheelW = size * 0.09;
     const wheelH = size * 0.18;
@@ -52,7 +50,6 @@ class MapMarkerIcons {
     wheel(-bodyW * 0.58, bodyH * 0.22);
     wheel(bodyW * 0.58, bodyH * 0.22);
 
-    // Taxi body
     final body = RRect.fromRectAndRadius(
       Rect.fromCenter(center: Offset.zero, width: bodyW, height: bodyH),
       const Radius.circular(16),
@@ -66,7 +63,6 @@ class MapMarkerIcons {
         ..strokeWidth = 3,
     );
 
-    // Hood / roof stripe
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(
@@ -103,7 +99,6 @@ class MapMarkerIcons {
       glass,
     );
 
-    // Headlights (front = up)
     final light = Paint()..color = const Color(0xFFFFFDE7);
     canvas.drawCircle(Offset(-bodyW * 0.22, -bodyH * 0.42), 4.5, light);
     canvas.drawCircle(Offset(bodyW * 0.22, -bodyH * 0.42), 4.5, light);

@@ -41,8 +41,6 @@ class _HomeScreenState extends State<HomeScreen> {
       }
 
       if (permission == LocationPermission.deniedForever) {
-        // Android/iOS won't show the system prompt again — only the
-        // Settings app can grant it now.
         if (!mounted) return;
         setState(() {
           _locating = false;
@@ -62,42 +60,43 @@ class _HomeScreenState extends State<HomeScreen> {
 
       final serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        // Permission granted, but device GPS/location toggle is off.
         if (!mounted) return;
         setState(() => _locating = false);
         context.read<RideBloc>().add(const RideCurrentLocationSet(_fallback));
         return;
       }
 
-      // Live stream — keeps firing as the device actually moves, not just
-      // a single fix at launch. This is what makes it "live" location.
-      _positionSub = Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          distanceFilter: 5, // metres — re-fire roughly every 5m moved
-        ),
-      ).listen(
-        (pos) {
-          if (!mounted) return;
-          final position = LatLng(pos.latitude, pos.longitude);
-          // TEMP DEBUG — remove before submitting. Proves GPS is real even
-          // if the map tiles look broken due to the missing/invalid key.
-          debugPrint('LIVE GPS FIX: ${position.latitude}, ${position.longitude}');
-          context.read<RideBloc>().add(RideCurrentLocationSet(position));
-          if (_locating) setState(() => _locating = false);
-          final hasRoute =
-              context.read<RideBloc>().state.routePolyline.length >= 2;
-          if (!hasRoute) {
-            _moveCamera(position, firstFix: !_hasCenteredOnce);
-          }
-          _hasCenteredOnce = true;
-        },
-        onError: (_) {
-          if (!mounted) return;
-          setState(() => _locating = false);
-          context.read<RideBloc>().add(const RideCurrentLocationSet(_fallback));
-        },
-      );
+      _positionSub =
+          Geolocator.getPositionStream(
+            locationSettings: const LocationSettings(
+              accuracy: LocationAccuracy.high,
+              distanceFilter: 5,
+            ),
+          ).listen(
+            (pos) {
+              if (!mounted) return;
+              final position = LatLng(pos.latitude, pos.longitude);
+
+              debugPrint(
+                'LIVE GPS FIX: ${position.latitude}, ${position.longitude}',
+              );
+              context.read<RideBloc>().add(RideCurrentLocationSet(position));
+              if (_locating) setState(() => _locating = false);
+              final hasRoute =
+                  context.read<RideBloc>().state.routePolyline.length >= 2;
+              if (!hasRoute) {
+                _moveCamera(position, firstFix: !_hasCenteredOnce);
+              }
+              _hasCenteredOnce = true;
+            },
+            onError: (_) {
+              if (!mounted) return;
+              setState(() => _locating = false);
+              context.read<RideBloc>().add(
+                const RideCurrentLocationSet(_fallback),
+              );
+            },
+          );
     } catch (_) {
       if (!mounted) return;
       setState(() => _locating = false);
@@ -116,8 +115,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _moveCamera(LatLng position, {bool firstFix = false}) {
-    // Snap zoom only on the first fix; afterwards just re-center gently so
-    // we don't fight a user who has manually panned/zoomed the map.
     _mapController?.animateCamera(
       firstFix
           ? CameraUpdate.newLatLngZoom(position, 16)
@@ -132,74 +129,68 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-void _openWhereToSheet() {
-  showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(20),
+  void _openWhereToSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-    ),
-    backgroundColor: Colors.white,
-    builder: (sheetContext) {
-      return SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(sheetContext).size.height * 0.75,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                const Text(
-                  'Where to?',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+      backgroundColor: Colors.white,
+      builder: (sheetContext) {
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(sheetContext).size.height * 0.75,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  const Text(
+                    'Where to?',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
-                ),
 
-                const SizedBox(height: 12),
+                  const SizedBox(height: 12),
 
-                Expanded(
-                  child: ListView.builder(
-                    physics: const BouncingScrollPhysics(),
-                    itemCount: HardcodedData.dropLocations.length,
-                    itemBuilder: (context, index) {
-                      final loc =
-                          HardcodedData.dropLocations[index];
+                  Expanded(
+                    child: ListView.builder(
+                      physics: const BouncingScrollPhysics(),
+                      itemCount: HardcodedData.dropLocations.length,
+                      itemBuilder: (context, index) {
+                        final loc = HardcodedData.dropLocations[index];
 
-                      final drop = DropLocation.fromMap(loc);
+                        final drop = DropLocation.fromMap(loc);
 
-                      return ListTile(
-                        leading: const CircleAvatar(
-                          backgroundColor: Color(0xFFF2F2F2),
-                          child: Icon(
-                            Icons.place_outlined,
-                            color: Colors.black87,
+                        return ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: Color(0xFFF2F2F2),
+                            child: Icon(
+                              Icons.place_outlined,
+                              color: Colors.black87,
+                            ),
                           ),
-                        ),
-                        title: Text(drop.name),
-                        onTap: () {
-                          context
-                              .read<RideBloc>()
-                              .add(RideDropSelected(drop));
+                          title: Text(drop.name),
+                          onTap: () {
+                            context.read<RideBloc>().add(
+                              RideDropSelected(drop),
+                            );
 
-                          Navigator.pop(sheetContext);
-                        },
-                      );
-                    },
+                            Navigator.pop(sheetContext);
+                          },
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    },
-  );
-}
+        );
+      },
+    );
+  }
 
   Future<void> _openAppSettings() async {
     await Geolocator.openAppSettings();
@@ -209,8 +200,10 @@ void _openWhereToSheet() {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('VybeCabs',
-            style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text(
+          'VybeCabs',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
         centerTitle: false,
         elevation: 0,
         backgroundColor: Colors.white,
@@ -287,7 +280,9 @@ void _openWhereToSheet() {
                   top: 16,
                   left: 16,
                   right: 16,
-                  child: _PermissionDeniedBanner(onOpenSettings: _openAppSettings),
+                  child: _PermissionDeniedBanner(
+                    onOpenSettings: _openAppSettings,
+                  ),
                 ),
               Align(
                 alignment: Alignment.bottomCenter,
@@ -387,15 +382,21 @@ class _BottomSheet extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
-          BoxShadow(color: Colors.black26, blurRadius: 20, offset: Offset(0, -4)),
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 20,
+            offset: Offset(0, -4),
+          ),
         ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Where to?',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+          const Text(
+            'Where to?',
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+          ),
           const SizedBox(height: 16),
           InkWell(
             onTap: onWhereToTap,
@@ -428,74 +429,62 @@ class _BottomSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _InfoChip(
-                    icon: Icons.currency_rupee_rounded,
-                    label: state.fare.toStringAsFixed(0)),
+                  icon: Icons.currency_rupee_rounded,
+                  label: state.fare.toStringAsFixed(0),
+                ),
                 _InfoChip(
-                    icon: Icons.schedule_rounded,
-                    label: '${state.etaMinutes} min ETA'),
+                  icon: Icons.schedule_rounded,
+                  label: '${state.etaMinutes} min ETA',
+                ),
               ],
             ),
             const SizedBox(height: 16),
-Column(
-  children: [
-    // Cancel button
-    SizedBox(
-      width: double.infinity,
-      child: OutlinedButton(
-        onPressed: () {
-        context.read<RideBloc>().add(
-  const RideReset(),
-);
-        },
-        style: OutlinedButton.styleFrom(
-          foregroundColor: Colors.black87,
-          side: const BorderSide(
-            color: Colors.black26,
-            width: 1.2,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          padding: const EdgeInsets.symmetric(
-            vertical: 14,
-          ),
-        ),
-        child: const Text(
-          'Cancel',
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    ),
+            Column(
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      context.read<RideBloc>().add(const RideReset());
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.black87,
+                      side: const BorderSide(color: Colors.black26, width: 1.2),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    child: const Text(
+                      'Cancel',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
 
-    const SizedBox(height: 10),
+                const SizedBox(height: 10),
 
-    // Book Ride button
-    SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: onBookRide,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.black,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          padding: const EdgeInsets.symmetric(
-            vertical: 14,
-          ),
-        ),
-        child: const Text(
-          'Book Ride',
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    ),
-  ],
-)          ],
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: onBookRide,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.black,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    child: const Text(
+                      'Book Ride',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

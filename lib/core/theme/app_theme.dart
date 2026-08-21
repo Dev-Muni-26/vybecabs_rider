@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 class AppTheme {
   AppTheme._();
 
-  // Uber-style palette: near-black primary, white surfaces, grey fills.
   static const Color primary = Color(0xFF000000);
   static const Color dark = Color(0xFF141414);
   static const Color surfaceGrey = Color(0xFFF6F6F6);
@@ -51,7 +50,7 @@ class AppTheme {
             fontWeight: FontWeight.w700,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28), // pill button
+            borderRadius: BorderRadius.circular(28), 
           ),
           disabledBackgroundColor: const Color(0xFFBDBDBD),
         ),

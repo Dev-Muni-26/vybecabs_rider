@@ -165,10 +165,8 @@ class _LiveTrackingScreenState extends State<LiveTrackingScreen> {
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back_rounded),
                       onPressed: () {
-                  
-                    context.read<RideBloc>().add(const RideReset());
-                    context.go('/home-screen');
-                  
+                        context.read<RideBloc>().add(const RideReset());
+                        context.go('/home-screen');
                       },
                     ),
                   ),

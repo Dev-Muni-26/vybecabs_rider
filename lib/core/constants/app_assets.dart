@@ -1,7 +1,6 @@
 class AppAssets {
   const AppAssets._();
 
-  /// Base paths (use these for new assets to avoid repetition)
   static const _root = 'assets';
   static const imagesPath = '$_root/images';
   static const iconsPath = '$_root/icons';

@@ -8,7 +8,6 @@ import 'package:vybecabs_rider/main.dart';
 class AppRouter {
   const AppRouter._();
 
-  // Routes
   static const splashScreen = '/';
   static const loginScreen = '/login-screen';
   static const signupScreen = '/signup-screen';
@@ -36,17 +35,14 @@ class AppRouter {
         final isSplash = location == splashScreen;
         final isLogin = location == loginScreen;
 
-        // Still checking authentication
         if (status == AuthStatus.unknown) {
           return isSplash ? null : splashScreen;
         }
 
-        // User not logged in
         if (status == AuthStatus.unauthenticated) {
           return isLogin ? null : loginScreen;
         }
 
-        // User logged in
         if (status == AuthStatus.authenticated) {
           if (isSplash || isLogin) {
             return homeScreen;
@@ -59,7 +55,6 @@ class AppRouter {
       },
 
       routes: [
-        // Splash
         GoRoute(
           path: splashScreen,
           name: splashScreen,
@@ -68,7 +63,6 @@ class AppRouter {
           },
         ),
 
-        // Login
         GoRoute(
           path: loginScreen,
           name: loginScreen,
@@ -77,18 +71,6 @@ class AppRouter {
           },
         ),
 
-        // Signup (uncomment when screen is available)
-        /*
-        GoRoute(
-          path: signupScreen,
-          name: signupScreen,
-          builder: (context, state) {
-            return const SignupScreen();
-          },
-        ),
-        */
-
-        // Home
         GoRoute(
           path: homeScreen,
           name: homeScreen,
@@ -97,7 +79,6 @@ class AppRouter {
           },
         ),
 
-        // Finding Driver
         GoRoute(
           path: findingDriverScreen,
           name: findingDriverScreen,
@@ -106,7 +87,6 @@ class AppRouter {
           },
         ),
 
-        // Live Tracking
         GoRoute(
           path: trackingScreen,
           name: trackingScreen,
@@ -115,7 +95,6 @@ class AppRouter {
           },
         ),
 
-        // Trip Completed
         GoRoute(
           path: tripCompletedScreen,
           name: tripCompletedScreen,
@@ -124,7 +103,6 @@ class AppRouter {
           },
         ),
 
-        // Ride History Placeholder
         GoRoute(
           path: historyScreen,
           name: historyScreen,

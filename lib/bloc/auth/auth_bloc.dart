@@ -19,9 +19,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthCheckRequested event,
     Emitter<AuthState> emit,
   ) async {
-    // Splash screen calls this once. Session persistence is handled
-    // automatically by FirebaseAuth's local persistence, so re-checking
-    // currentUser on cold start is enough for "auto-login on restart".
+
     final user = _authRepository.currentUser;
     emit(user != null
         ? const AuthState.authenticated()

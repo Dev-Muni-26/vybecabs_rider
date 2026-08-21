@@ -1,9 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-/// Wraps FirebaseAuth. This project uses EMAIL/PASSWORD auth (see README
-/// for why — phone OTP needs SHA-1/Play Integrity setup that's overkill
-/// for a 2-day assignment demo). Swapping to phone OTP later only means
-/// changing this class; the BLoC and UI don't care how auth happens.
 class AuthRepository {
   final FirebaseAuth _firebaseAuth;
 

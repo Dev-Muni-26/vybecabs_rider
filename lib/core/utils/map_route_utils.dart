@@ -76,7 +76,6 @@ class MapRouteUtils {
     return remainingAlong(path, t).first;
   }
 
-  /// Remaining road line starting at the moving marker, through the rest of [path].
   static List<LatLng> remainingAlong(List<LatLng> path, double t) {
     if (path.isEmpty) return const [];
     if (path.length == 1 || t <= 0) return List<LatLng>.from(path);

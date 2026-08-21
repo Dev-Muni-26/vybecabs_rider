@@ -1,4 +1,5 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:vybecabs_rider/main.dart';
 
 
 class HardcodedData {
@@ -30,37 +31,34 @@ class HardcodedData {
  static const List<Map<String, dynamic>> assignedDrivers = [
   {
     'name': 'Elon Musk',
-    'photoUrl':
-        'https://upload.wikimedia.org/wikipedia/commons/0/0d/Elon_Musk.jpg',
+    'photoUrl': AppAssets.elonMusk,
     'carModel': 'Tesla Model Y',
     'carNumber': 'KA 26 AM 4316',
     'rating': 4.8,
   },
   {
     'name': 'Jeff Bezos',
-    'photoUrl':
-        'https://upload.wikimedia.org/wikipedia/commons/6/6d/Jeff_Bezos_2018.jpg',
+    'photoUrl': AppAssets.jeff,
     'carModel': 'Mercedes-Benz EQS',
     'carNumber': 'KA 01 JB 1001',
     'rating': 4.9,
   },
   {
     'name': 'Bill Gates',
-    'photoUrl':
-        'https://upload.wikimedia.org/wikipedia/commons/a/a0/Bill_Gates_2018.jpg',
+    'photoUrl': AppAssets.bill,
     'carModel': 'Porsche Taycan',
     'carNumber': 'KA 03 BG 1955',
     'rating': 4.9,
   },
   {
     'name': 'Mark Zuckerberg',
-    'photoUrl':
-        'https://upload.wikimedia.org/wikipedia/commons/5/5f/Mark_Zuckerberg_F8_2019_Keynote.jpg',
+    'photoUrl': AppAssets.mark,
     'carModel': 'BMW i7',
     'carNumber': 'KA 05 MZ 2004',
     'rating': 4.8,
   },
 ];
+
   static const List<Map<String, dynamic>> rideHistory = [
     {
       'date': '2026-08-18',

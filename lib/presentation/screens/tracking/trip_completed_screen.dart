@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vybecabs_rider/main.dart';
 
-
 class TripCompletedScreen extends StatelessWidget {
   const TripCompletedScreen({super.key});
 
@@ -24,13 +23,17 @@ class TripCompletedScreen extends StatelessWidget {
                   color: Color(0xFFF2F2F2),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_rounded,
-                    size: 48, color: AppTheme.primary),
+                child: const Icon(
+                  Icons.check_rounded,
+                  size: 48,
+                  color: AppTheme.primary,
+                ),
               ),
               const SizedBox(height: 24),
-              const Text('Trip Completed',
-                  style:
-                      TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const Text(
+                'Trip Completed',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               Text(
                 'You arrived at ${state.drop?.name ?? 'your destination'}',
@@ -47,11 +50,17 @@ class TripCompletedScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Total Fare',
-                        style: TextStyle(fontWeight: FontWeight.w600)),
-                    Text('\u20B9${state.fare.toStringAsFixed(0)}',
-                        style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold)),
+                    const Text(
+                      'Total Fare',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      '\u20B9${state.fare.toStringAsFixed(0)}',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ],
                 ),
               ),
